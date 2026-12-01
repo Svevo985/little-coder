@@ -1,0 +1,199 @@
+{
+  "quietStartup": true,
+  "httpIdleTimeoutMs": 0,
+  "compaction": {
+    "enabled": true,
+    "reserveTokens": 4096,
+    "keepRecentTokens": 6000
+  },
+  "retry": {
+    "enabled": true,
+    "maxRetries": 2
+  },
+  "little_coder": {
+    "deep_research": {
+      "default_max_subagents": 10
+    },
+    "default_model_profile": {
+      "max_tokens": 4096,
+      "thinking_budget": 4096,
+      "skill_token_budget": 300,
+      "knowledge_token_budget": 200,
+      "system_prompt_budget": 0,
+      "max_retries": 1,
+      "temperature": 0.3
+    },
+    "model_profiles": {
+      "llamacpp/Qwen3.8-27B": {
+        "max_tokens": 8192,
+        "thinking_budget": 3000,
+        "skill_token_budget": 300,
+        "knowledge_token_budget": 200,
+        "system_prompt_budget": 0,
+        "temperature": 0.2
+      },
+      "llamacpp/qwen3.8-27b": {
+        "max_tokens": 8192,
+        "thinking_budget": 3000,
+        "skill_token_budget": 300,
+        "knowledge_token_budget": 200,
+        "system_prompt_budget": 0,
+        "temperature": 0.2
+      },
+      "llamacpp/qwen3-8-27b": {
+        "max_tokens": 8192,
+        "thinking_budget": 3000,
+        "skill_token_budget": 300,
+        "knowledge_token_budget": 200,
+        "system_prompt_budget": 0,
+        "temperature": 0.2
+      },
+      "llamacpp/lfm2-5-24b": {
+        "max_tokens": 8192,
+        "thinking_budget": 4096,
+        "skill_token_budget": 250,
+        "knowledge_token_budget": 150,
+        "temperature": 0.1
+      },
+      "llamacpp/lfm2-5-24b-a2b-q6-k": {
+        "max_tokens": 8192,
+        "thinking_budget": 4096,
+        "skill_token_budget": 250,
+        "knowledge_token_budget": 150,
+        "temperature": 0.1
+      },
+      "llamacpp/lfm2.5-24b": {
+        "max_tokens": 8192,
+        "thinking_budget": 2048,
+        "skill_token_budget": 250,
+        "knowledge_token_budget": 150,
+        "temperature": 0.1
+      },
+      "llamacpp/liquid-lfm2.5-24b": {
+        "max_tokens": 8192,
+        "thinking_budget": 2048,
+        "skill_token_budget": 250,
+        "knowledge_token_budget": 150,
+        "temperature": 0.1
+      },
+      "llamacpp/LFM2.5-24B": {
+        "max_tokens": 8192,
+        "thinking_budget": 2048,
+        "skill_token_budget": 250,
+        "knowledge_token_budget": 150,
+        "temperature": 0.1
+      },
+      "llamacpp/qwen3.6-27b": {
+        "max_tokens": 4096,
+        "thinking_budget": 4096,
+        "skill_token_budget": 300,
+        "knowledge_token_budget": 200,
+        "temperature": 0.3,
+        "benchmark_overrides": {
+          "terminal_bench": {
+            "thinking_budget": 3000,
+            "temperature": 0.2,
+            "max_turns": 40
+          },
+          "gaia": {
+            "thinking_budget": 2000,
+            "temperature": 0.4,
+            "max_turns": 40,
+            "context_limit": 65536
+          }
+        }
+      },
+      "llamacpp/qwen3.6-35b-a3b": {
+        "max_tokens": 4096,
+        "thinking_budget": 4096,
+        "skill_token_budget": 300,
+        "knowledge_token_budget": 200,
+        "temperature": 0.3,
+        "benchmark_overrides": {
+          "terminal_bench": {
+            "thinking_budget": 3000,
+            "temperature": 0.2,
+            "max_turns": 40
+          },
+          "gaia": {
+            "thinking_budget": 2000,
+            "temperature": 0.4,
+            "max_turns": 40,
+            "context_limit": 65536
+          }
+        }
+      },
+      "llamacpp/qwen3.5-9b": {
+        "max_tokens": 4096,
+        "thinking_budget": 4096,
+        "skill_token_budget": 300,
+        "knowledge_token_budget": 200,
+        "temperature": 0.3
+      },
+      "ollama/qwen3.5": {
+        "max_tokens": 4096,
+        "thinking_budget": 4096,
+        "skill_token_budget": 300,
+        "knowledge_token_budget": 200,
+        "temperature": 0.3
+      },
+      "lmstudio/local-model": {
+        "max_tokens": 4096,
+        "thinking_budget": 4096,
+        "skill_token_budget": 300,
+        "knowledge_token_budget": 200,
+        "temperature": 0.3
+      },
+      "llamacpp/ornith-1-5-35b-a3b-mxfp4-moe-q8-0-f16-imatrix": {
+        "max_tokens": 4096,
+        "thinking_budget": 3000,
+        "skill_token_budget": 300,
+        "knowledge_token_budget": 200,
+        "temperature": 0.2
+      },
+      "llamacpp/ornith-1.5-9b-q6-k": {
+        "max_tokens": 4096,
+        "thinking_budget": 2048,
+        "skill_token_budget": 300,
+        "knowledge_token_budget": 200,
+        "temperature": 0.2
+      },
+      "llamacpp/gemma4-26b-a4b-uncensored-hauhaucs-balanced-q6-k-p": {
+        "max_tokens": 4096,
+        "thinking_budget": 3000,
+        "skill_token_budget": 300,
+        "knowledge_token_budget": 200,
+        "temperature": 0.2
+      },
+      "llamacpp/gemma-4-e4b-uncensored-hauhaucs-aggressive-q6-k-p": {
+        "max_tokens": 4096,
+        "thinking_budget": 1500,
+        "skill_token_budget": 300,
+        "knowledge_token_budget": 200,
+        "temperature": 0.3
+      },
+      "llamacpp/qwen2.5-3b-instruct-q8_0": {
+        "max_tokens": 2048,
+        "thinking_budget": 0,
+        "skill_token_budget": 200,
+        "knowledge_token_budget": 150,
+        "temperature": 0.2
+      },
+      "llamacpp/qwen3.5-2b-memory": {
+        "max_tokens": 2048,
+        "thinking_budget": 0,
+        "skill_token_budget": 200,
+        "knowledge_token_budget": 150,
+        "temperature": 0.1
+      },
+      "llamacpp/qwen3.8-kat-35b": {
+        "context_limit": 110000,
+        "max_tokens": 8192,
+        "thinking_budget": 3000,
+        "skill_token_budget": 300,
+        "knowledge_token_budget": 200,
+        "temperature": 0.2
+      }
+    }
+  }
+}

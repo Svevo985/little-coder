@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#181825">
+  <title>Little Coder Remote</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background-color: #181825; color: #cdd6f4; display: flex; flex-direction: column; height: 100vh; height: 100dvh; overflow: hidden; }
+    
+    /* Header */
+    header { background-color: #1e1e2e; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #313244; flex-shrink: 0; }
+    .header-title { font-size: 17px; font-weight: bold; color: #89b4fa; display: flex; align-items: center; gap: 8px; }
+    .status-dot { width: 10px; height: 10px; border-radius: 50%; background-color: #f38ba8; display: inline-block; }
+    .status-dot.connected { background-color: #a6e3a1; }
+    .status-text { font-size: 12px; color: #a6adc8; }
+    .stop-btn { background-color: #f38ba8; color: #11111b; border: none; padding: 6px 14px; border-radius: 8px; font-weight: bold; font-size: 14px; display: none; align-items: center; gap: 4px; cursor: pointer; }
+    .stop-btn.visible { display: flex; }
+
+    /* Feed Messaggi */
+    #messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; scroll-behavior: smooth; }
+    .message { max-width: 90%; padding: 12px 14px; border-radius: 14px; font-size: 15px; line-height: 1.45; word-break: break-word; }
+    .message.user { align-self: flex-end; background-color: #89b4fa; color: #11111b; border-bottom-right-radius: 2px; }
+    .message.assistant { align-self: flex-start; background-color: #313244; color: #cdd6f4; border-bottom-left-radius: 2px; white-space: pre-wrap; }
+    
+    /* Tool Execution Card */
+    .tool-card { align-self: stretch; background-color: #1e1e2e; border: 1px solid #45475a; border-radius: 10px; padding: 10px 12px; font-size: 13px; }
+    .tool-header { display: flex; justify-content: space-between; align-items: center; font-weight: bold; color: #fab387; cursor: pointer; }
+    .tool-details { margin-top: 8px; font-family: monospace; font-size: 12px; color: #a6adc8; display: none; background: #11111b; padding: 8px; border-radius: 6px; overflow-x: auto; white-space: pre-wrap; }
+    .tool-card.expanded .tool-details { display: block; }
+    
+    /* Permission Card */
+    .permission-card { background: #313244; border: 2px solid #fab387; border-radius: 12px; padding: 14px; align-self: stretch; }
+    .permission-title { font-weight: bold; color: #fab387; font-size: 14px; margin-bottom: 6px; }
+    .permission-summary { font-size: 14px; color: #fff; margin-bottom: 12px; }
+    .permission-actions { display: flex; gap: 10px; }
+    .btn-approve { flex: 1; background: #a6e3a1; color: #11111b; border: none; padding: 10px; border-radius: 8px; font-weight: bold; font-size: 14px; cursor: pointer; }
+    .btn-deny { flex: 1; background: #f38ba8; color: #11111b; border: none; padding: 10px; border-radius: 8px; font-weight: bold; font-size: 14px; cursor: pointer; }
+
+    /* Slash Menu */
+    #slash-menu { background-color: #313244; border-top: 1px solid #45475a; max-height: 200px; overflow-y: auto; display: none; flex-shrink: 0; }
+    .slash-item { padding: 10px 16px; border-bottom: 1px solid #45475a; cursor: pointer; display: flex; align-items: center; gap: 10px; }
+    .slash-item:active { background-color: #45475a; }
+    .slash-name { font-weight: bold; color: #89b4fa; font-size: 14px; }
+    .slash-desc { font-size: 12px; color: #a6adc8; }
+
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .notif-btn { background: #313244; color: #cdd6f4; border: 1px solid #45475a; border-radius: 8px; padding: 6px 10px; font-size: 13px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 4px; transition: all 0.2s; }
+    .notif-btn.active { background: #a6e3a1; color: #11111b; border-color: #a6e3a1; }
+    /* Input Bar */
+    footer { background-color: #1e1e2e; padding: 10px 12px; display: flex; align-items: center; gap: 8px; border-top: 1px solid #313244; flex-shrink: 0; }
+    .slash-btn { background: #313244; color: #89b4fa; border: none; border-radius: 8px; width: 40px; height: 40px; font-size: 20px; font-weight: bold; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+    #input-text { flex: 1; background-color: #11111b; color: #cdd6f4; border: 1px solid #45475a; border-radius: 20px; padding: 10px 16px; font-size: 15px; outline: none; resize: none; max-height: 100px; }
+    .send-btn { background-color: #89b4fa; color: #11111b; border: none; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer; flex-shrink: 0; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div>
+      <div class="header-title">
+        <span class="status-dot" id="status-dot"></span>
+        <span>Little Coder Mobile</span>
+      </div>
+      <div class="status-text" id="status-text">Connessione in corso...</div>
+    </div>
+    <div class="header-actions">
+      <button class="notif-btn" id="notif-btn" onclick="toggleNotifications()">🔔 Notifiche</button>
+      <button class="stop-btn" id="stop-btn" onclick="sendAbort()">🛑 STOP</button>
+    </div>
+  </header>
+
+  <div id="messages"></div>
+
+  <div id="slash-menu">
+    <div class="slash-item" onclick="insertSlash('/resume ')">
+      <span class="slash-name">/resume</span>
+      <span class="slash-desc">Riprendi una sessione precedente salvata</span>
+    </div>
+    <div class="slash-item" onclick="insertSlash('/clear')">
+      <span class="slash-name">/clear</span>
+      <span class="slash-desc">Azzera memoria e cronologia per un nuovo piano</span>
+    </div>
+    <div class="slash-item" onclick="insertSlash('/export ')">
+      <span class="slash-name">/export</span>
+      <span class="slash-desc">Esporta sessione corrente (.html / .jsonl)</span>
+    </div>
+    <div class="slash-item" onclick="insertSlash('/planner ')">
+      <span class="slash-name">/planner</span>
+      <span class="slash-desc">Analisi & scomposizione piano (Trio Loop)</span>
+    </div>
+    <div class="slash-item" onclick="insertSlash('/coder ')">
+      <span class="slash-name">/coder</span>
+      <span class="slash-desc">Implementazione fedele del piano</span>
+    </div>
+    <div class="slash-item" onclick="insertSlash('/critic ')">
+      <span class="slash-name">/critic</span>
+      <span class="slash-desc">Esecuzione test e verdetto finale</span>
+    </div>
+    <div class="slash-item" onclick="insertSlash('/workflow')">
+      <span class="slash-name">/workflow</span>
+      <span class="slash-desc">Stato del ciclo e verdetto attuale</span>
+    </div>
+    <div class="slash-item" onclick="insertSlash('/compact')">
+      <span class="slash-name">/compact</span>
+      <span class="slash-desc">Compatta la memoria della conversazione</span>
+    </div>
+    <div class="slash-item" onclick="insertSlash('/help')">
+      <span class="slash-name">/help</span>
+      <span class="slash-desc">Mostra la guida ai comandi</span>
+    </div>
+  </div>
+
+  <footer>
+    <button class="slash-btn" onclick="toggleSlashMenu()">/</button>
+    <textarea id="input-text" rows="1" placeholder="Chiedi a Little Coder o usa /..." oninput="autoGrow(this)" onkeydown="checkEnter(event)"></textarea>
+    <button class="send-btn" onclick="sendPrompt()">➤</button>
+  </footer>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    let sessionId = params.get('session_id') || localStorage.getItem('lc_session_id');
+    let token = params.get('token') || localStorage.getItem('lc_token');
+
+    // Funzione per sincronizzare l'URL della barra degli indirizzi dello smartphone senza ricaricare la pagina
+    function updateUrlSession(newSessionId, newToken) {
+      if (!newSessionId || !newToken) return;
+      if (window.history && window.history.replaceState) {
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.set('session_id', newSessionId);
+          url.searchParams.set('token', newToken);
+          window.history.replaceState(null, '', url.toString());
+        } catch (e) {}
+      }
+    }
+
+    if (sessionId && token) {
+      localStorage.setItem('lc_session_id', sessionId);
+      localStorage.setItem('lc_token', token);
+      updateUrlSession(sessionId, token);
+    }
+
+    const messagesEl = document.getElementById('messages');
+    const statusDot = document.getElementById('status-dot');
+    const statusText = document.getElementById('status-text');
+    const stopBtn = document.getElementById('stop-btn');
+    const inputEl = document.getElementById('input-text');
+    const slashMenu = document.getElementById('slash-menu');
+
+    let ws = null;
+    let currentAssistantEl = null;
+    let isAgentRunning = false;
+    let audioCtx = null;
+
+    function playChime(urgent = false) {
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        if (urgent) {
+          // Segnale di attenzione urgente (due toni alti ascendenti 880Hz -> 1320Hz)
+          osc.frequency.setValueAtTime(880, now);
+          osc.frequency.setValueAtTime(1320, now + 0.12);
+          gain.gain.setValueAtTime(0.3, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+          osc.start(now);
+          osc.stop(now + 0.35);
+        } else {
+          // Segnale armonioso di completamento turno (587Hz -> 880Hz)
+          osc.frequency.setValueAtTime(587, now);
+          osc.frequency.setValueAtTime(880, now + 0.1);
+          gain.gain.setValueAtTime(0.2, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.28);
+        }
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+      } catch (e) {
+        console.log('Audio chime non disponibile:', e);
+      }
+    }
+
+    function triggerMobileAlert(title, message, urgent = false) {
+      // 1. Suono di notifica
+      playChime(urgent);
+
+      // 2. Vibrazione hardware dello smartphone
+      if (navigator.vibrate) {
+        try {
+          navigator.vibrate(urgent ? [300, 100, 300] : [200]);
+        } catch (e) {}
+      }
+
+      // 3. Notifica di sistema del browser (funziona anche a schermo spento o con scheda in background)
+      if (window.Notification && Notification.permission === 'granted') {
+        try {
+          const notif = new Notification(title, {
+            body: message,
+            icon: 'favicon.ico',
+            tag: urgent ? 'lc-permission' : 'lc-complete'
+          });
+          notif.onclick = () => {
+            window.focus();
+            notif.close();
+          };
+        } catch (e) {}
+      }
+    }
+
+    function toggleNotifications() {
+      if (!('Notification' in window)) {
+        playChime(true);
+        alert('Avviso: Questo browser non supporta la Web Notification API, ma il suono e la vibrazione sono attivi!');
+        return;
+      }
+      if (Notification.permission === 'granted') {
+        playChime(false);
+        alert('Le notifiche push del browser sono già attive! Riceverai avvisi e vibrazione sul cellulare.');
+        return;
+      }
+      Notification.requestPermission().then(perm => {
+        updateNotifBtn();
+        if (perm === 'granted') {
+          playChime(false);
+          triggerMobileAlert('Little Coder', 'Notifiche e vibrazione attivate con successo!');
+        }
+      });
+    }
+
+    function updateNotifBtn() {
+      const btn = document.getElementById('notif-btn');
+      if (btn && window.Notification && Notification.permission === 'granted') {
+        btn.classList.add('active');
+        btn.innerHTML = '🔔 Attive';
+      } else if (btn) {
+        btn.classList.remove('active');
+        btn.innerHTML = '🔔 Notifiche';
+      }
+    }
+
+    let lastSeq = 0;
+
+    async function connect() {
+      updateNotifBtn();
+      // MOTIVAZIONE: Se l'utente apre il Web Client da segnalibro mobile senza parametri GET,
+      // tenta immediatamente di recuperare l'ultima sessione attiva dal server anziché mostrare errore
+      if (!sessionId || !token) {
+        statusText.innerText = "Ricerca sessione attiva in corso...";
+        try {
+          const res = await fetch('/api/latest_session');
+          if (res.ok) {
+            const data = await res.json();
+            if (data.active && data.session_id) {
+              sessionId = data.session_id;
+              token = data.token;
+              localStorage.setItem('lc_session_id', sessionId);
+              localStorage.setItem('lc_token', token);
+              updateUrlSession(sessionId, token);
+            }
+          }
+        } catch (e) {}
+      }
+
+      if (!sessionId || !token) {
+        statusText.innerText = "Nessuna sessione attiva trovata. Riapri il QR Code.";
+        return;
+      }
+
+      const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+      const wsUrl = `${protocol}//${window.location.host}/ws/${sessionId}?token=${token}&since=${lastSeq}`;
+      
+      try {
+        if (ws) {
+          ws.onclose = null;
+          ws.onerror = null;
+          ws.close();
+        }
+      } catch (e) {}
+
+      ws = new WebSocket(wsUrl);
+
+      ws.onopen = () => {
+        statusDot.classList.add('connected');
+        statusText.innerText = isAgentRunning ? "In elaborazione..." : "Connesso a Little Coder";
+      };
+
+      ws.onclose = async () => {
+        statusDot.classList.remove('connected');
+        statusText.innerText = isAgentRunning ? "In elaborazione (riconnessione...)" : "Disconnesso. Riconnessione...";
+        try {
+          const res = await fetch('/api/latest_session');
+          if (res.ok) {
+            const data = await res.json();
+            if (data.active && data.session_id) {
+              if (sessionId !== data.session_id) {
+                // Se la sessione è cambiata, reimposta lastSeq e pulisce la chat
+                lastSeq = 0;
+                messagesEl.innerHTML = '';
+              }
+              sessionId = data.session_id;
+              token = data.token;
+              localStorage.setItem('lc_session_id', sessionId);
+              localStorage.setItem('lc_token', token);
+              updateUrlSession(sessionId, token);
+            }
+          }
+        } catch (e) {}
+        setTimeout(connect, 2000);
+      };
+
+      ws.onerror = (err) => {
+        statusDot.classList.remove('connected');
+      };
+
+      ws.onmessage = (e) => {
+        try {
+          const data = JSON.parse(e.data);
+          if (data.seq && typeof data.seq === 'number' && data.seq > lastSeq) {
+            lastSeq = data.seq;
+          }
+          handleEvent(data.type, data.payload || {});
+        } catch (err) {
+          console.error("Errore decodifica evento WebSocket:", err);
+        }
+      };
+    }
+
+    // Keep-Alive heartbeat: previene la chiusura prematura del socket da parte di reti mobili e Tailscale
+    setInterval(() => {
+      if (ws && ws.readyState === WebSocket.OPEN) {
+        try {
+          ws.send(JSON.stringify({ type: 'ping' }));
+        } catch (e) {}
+      }
+    }, 15000);
+
+    // Ripristino istantaneo al risveglio dello smartphone (quando lo schermo si riaccende o torni sul browser)
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        if (!ws || ws.readyState === WebSocket.CLOSED || ws.readyState === WebSocket.CLOSING) {
+          statusText.innerText = "Ripristino connessione...";
+          connect();
+        } else if (ws.readyState === WebSocket.OPEN) {
+          try {
+            ws.send(JSON.stringify({ type: 'ping' }));
+          } catch (e) {
+            connect();
+          }
+        }
+      }
+    });
+
+    function setAgentRunning(running) {
+      isAgentRunning = running;
+      if (running) {
+        stopBtn.classList.add('visible');
+        statusText.innerText = "In elaborazione...";
+      } else {
+        stopBtn.classList.remove('visible');
+        statusText.innerText = "Pronto / In attesa";
+      }
+    }
+
+    function handleEvent(type, payload) {
+      if (type === 'session_history') {
+        messagesEl.innerHTML = '';
+        currentAssistantEl = null;
+        setAgentRunning(false);
+        if (payload.messages && payload.messages.length > 0) {
+          payload.messages.forEach(m => {
+            const el = document.createElement('div');
+            el.className = 'message ' + (m.role === 'user' ? 'user' : 'assistant');
+            el.innerText = m.text;
+            messagesEl.appendChild(el);
+          });
+        }
+        const notice = document.createElement('div');
+        notice.className = 'message assistant';
+        notice.style.borderLeft = '3px solid #a6e3a1';
+        notice.style.color = '#a6e3a1';
+        notice.innerText = `✅ Sessione ripristinata: ${payload.session_name || ''}`;
+        messagesEl.appendChild(notice);
+        scrollToBottom();
+      } else if (type === 'assistant_delta') {
+        setAgentRunning(true);
+        if (!currentAssistantEl) {
+          currentAssistantEl = document.createElement('div');
+          currentAssistantEl.className = 'message assistant';
+          messagesEl.appendChild(currentAssistantEl);
+        }
+        currentAssistantEl.innerText += payload.text;
+        scrollToBottom();
+      } else if (type === 'agent_state') {
+        setAgentRunning(payload.running);
+      } else if (type === 'tool_call') {
+        setAgentRunning(true);
+        currentAssistantEl = null;
+        if (payload.tool_call_id && document.getElementById('tool-' + payload.tool_call_id)) {
+          return;
+        }
+        const toolDiv = document.createElement('div');
+        toolDiv.className = 'tool-card';
+        toolDiv.id = 'tool-' + payload.tool_call_id;
+        toolDiv.innerHTML = `
+          <div class="tool-header" onclick="this.parentElement.classList.toggle('expanded')">
+            <span>⚙️ Tool: ${payload.name}</span>
+            <span>▼</span>
+          </div>
+          <div class="tool-details">Args: ${JSON.stringify(payload.args, null, 2)}</div>
+        `;
+        messagesEl.appendChild(toolDiv);
+        scrollToBottom();
+      } else if (type === 'tool_result') {
+        const toolDiv = document.getElementById('tool-' + payload.tool_call_id);
+        if (toolDiv) {
+          const details = toolDiv.querySelector('.tool-details');
+          details.innerText += `\n\nResult:\n${payload.text}`;
+          if (payload.is_error) toolDiv.style.borderColor = '#f38ba8';
+        }
+      } else if (type === 'permission_request') {
+        if (document.getElementById('perm-' + payload.id)) {
+          return;
+        }
+        const card = document.createElement('div');
+        card.className = 'permission-card';
+        card.id = 'perm-' + payload.id;
+
+        let actionsHtml = '';
+        if (payload.method === 'select' && payload.options && payload.options.length > 0) {
+          actionsHtml = `<div style="display:flex; flex-direction:column; gap:8px; margin-top:8px;">` +
+            payload.options.map((opt, i) => `
+              <button style="background:#45475a; color:#cdd6f4; border:1px solid #585b70; padding:10px 14px; border-radius:8px; text-align:left; cursor:pointer; font-size:13px;" onclick="resolvePerm('${payload.id}', true, '${opt.replace(/'/g, "\\'")}')">
+                📂 ${opt}
+              </button>
+            `).join('') + `</div>`;
+        } else if (payload.method === 'input') {
+          actionsHtml = `
+            <div style="display:flex; gap:8px; margin-top:8px;">
+              <input type="text" id="input-${payload.id}" style="flex:1; background:#11111b; color:#fff; border:1px solid #585b70; padding:8px 12px; border-radius:6px; font-size:14px;" placeholder="Inserisci valore...">
+              <button class="btn-approve" style="flex:initial; padding:8px 16px;" onclick="resolvePerm('${payload.id}', true, document.getElementById('input-${payload.id}').value)">Invia</button>
+            </div>
+          `;
+        } else {
+          actionsHtml = `
+            <div class="permission-actions">
+              <button class="btn-approve" onclick="resolvePerm('${payload.id}', true)">Approva</button>
+              <button class="btn-deny" onclick="resolvePerm('${payload.id}', false)">Nega</button>
+            </div>
+          `;
+        }
+
+        card.innerHTML = `
+          <div class="permission-title">⚠️ Richiesta Interattiva [${payload.method}]</div>
+          <div class="permission-summary">${payload.summary}</div>
+          ${actionsHtml}
+        `;
+        messagesEl.appendChild(card);
+        scrollToBottom();
+
+        // Allarme audio + vibrazione + notifica browser sullo smartphone
+        triggerMobileAlert("⚠️ Azione Richiesta da Little Coder", payload.summary || "Finestra di dialogo in attesa di risposta", true);
+      } else if (type === 'turn_end') {
+        // Passaggio o tool interno completato: mantieni l'agente attivo e non notificare
+        currentAssistantEl = null;
+      } else if (type === 'clear_chat') {
+        // Svuota completamente tutti i messaggi della sessione a schermo per iniziare un nuovo piano
+        messagesEl.innerHTML = '';
+        currentAssistantEl = null;
+        setAgentRunning(false);
+      } else if (type === 'status_update') {
+        // Gestione messaggi di stato di sistema (es. /export completato, /compact, /new)
+        // Mostra un riquadro visivo immediato nella chat per confermare l'esito dell'operazione all'utente
+        currentAssistantEl = null;
+        const statusDiv = document.createElement('div');
+        statusDiv.className = 'message assistant';
+        const isError = payload.level === 'error';
+        statusDiv.style.borderLeft = isError ? '3px solid #f38ba8' : '3px solid #89b4fa';
+        statusDiv.style.background = '#181825';
+        statusDiv.style.color = isError ? '#f38ba8' : '#cdd6f4';
+        statusDiv.style.padding = '10px 14px';
+        statusDiv.style.borderRadius = '8px';
+        statusDiv.style.margin = '8px 0';
+        statusDiv.style.whiteSpace = 'pre-wrap';
+        statusDiv.innerHTML = `<strong>${isError ? '❌ Errore Sistema' : 'ℹ️ Notifica di Sistema'}</strong>\n${payload.message || ''}`;
+        messagesEl.appendChild(statusDiv);
+        scrollToBottom();
+      } else if (type === 'agent_end') {
+        const wasActive = isAgentRunning;
+        setAgentRunning(false);
+        currentAssistantEl = null;
+        if (wasActive) {
+          triggerMobileAlert("✅ Little Coder ha risposto", payload.summary || "Comando completato!", false);
+        }
+      }
+    }
+
+    function sendPrompt() {
+      const text = inputEl.value.trim();
+      if (!text || !ws) return;
+
+      const userMsg = document.createElement('div');
+      userMsg.className = 'message user';
+      userMsg.innerText = text;
+      messagesEl.appendChild(userMsg);
+      scrollToBottom();
+
+      ws.send(JSON.stringify({ type: 'send_prompt', text: text }));
+      inputEl.value = '';
+      slashMenu.style.display = 'none';
+      setAgentRunning(true);
+    }
+
+    function sendAbort() {
+      if (ws) {
+        ws.send(JSON.stringify({ type: 'abort' }));
+        setAgentRunning(false);
+      }
+    }
+    // Risolve una richiesta di autorizzazione interattiva (conferma, selezione o input)
+    function resolvePerm(id, approved, value = "") {
+      if (ws) {
+        ws.send(JSON.stringify({ type: 'resolve_permission', request_id: id, approved: approved, value: value }));
+        const card = document.getElementById('perm-' + id);
+        if (card) card.remove();
+      }
+    }
+
+    function toggleSlashMenu() {
+      slashMenu.style.display = slashMenu.style.display === 'block' ? 'none' : 'block';
+    }
+
+    function insertSlash(cmd) {
+      inputEl.value = cmd;
+      slashMenu.style.display = 'none';
+      inputEl.focus();
+    }
+
+    function checkEnter(e) {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendPrompt();
+      }
+    }
+
+    function autoGrow(element) {
+      element.style.height = "5px";
+      element.style.height = (element.scrollHeight) + "px";
+    }
+
+    function scrollToBottom() {
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    async function initAndConnect() {
+      if (!sessionId || !token) {
+        statusText.innerText = "Recupero sessione attiva...";
+        try {
+          const res = await fetch('/api/latest_session');
+          if (res.ok) {
+            const data = await res.json();
+            if (data.active && data.session_id) {
+              sessionId = data.session_id;
+              token = data.token;
+              localStorage.setItem('lc_session_id', sessionId);
+              localStorage.setItem('lc_token', token);
+              updateUrlSession(sessionId, token);
+            }
+          }
+        } catch (e) {}
+      }
+      connect();
+    }
+
+    initAndConnect();
+  </script>
+</body>
+</html>

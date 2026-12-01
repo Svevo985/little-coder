@@ -1,0 +1,92 @@
+{
+  "default": "llamacpp/gemma-4-e4b-uncensored-hauhaucs-aggressive-q6-k-p",
+  "providers": {
+    "llamacpp": {
+      "api": "openai-completions",
+      "baseUrl": "http://127.0.0.1:8081/v1",
+      "apiKey": "local",
+      "models": [
+        {
+          "id": "ornith-1-5-35b-a3b-mxfp4-moe-q8-0-f16-imatrix",
+          "name": "Ornith 1.5 35B A3B MOE (Local llama.cpp)",
+          "reasoning": true,
+          "input": [
+            "text"
+          ],
+          "contextWindow": 32768,
+          "maxTokens": 8192,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "ornith-1.5-9b-q6-k",
+          "name": "Ornith 1.5 9B Q6_K (Local llama.cpp)",
+          "reasoning": true,
+          "input": [
+            "text"
+          ],
+          "contextWindow": 32768,
+          "maxTokens": 8192,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "gemma4-coding-q4-k-m",
+          "name": "Gemma 4 12B Coder Fable5 Composer2.5 (Local llama.cpp)",
+          "reasoning": true,
+          "input": [
+            "text"
+          ],
+          "contextWindow": 32768,
+          "maxTokens": 8192,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "gemma-4-e4b-uncensored-hauhaucs-aggressive-q6-k-p",
+          "name": "Gemma-4-E4B-Uncensored-HauhauCS-Aggressive-Q6_K_P.gguf",
+          "reasoning": true,
+          "input": [
+            "text"
+          ],
+          "contextWindow": 32768,
+          "maxTokens": 32000,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "qwen2.5-3b-instruct-q8_0",
+          "name": "Qwen 2.5 3B Instruct Q8_0 (Local llama.cpp)",
+          "reasoning": false,
+          "input": [
+            "text"
+          ],
+          "contextWindow": 8192,
+          "maxTokens": 8192,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        }
+      ]
+    }
+  }
+}

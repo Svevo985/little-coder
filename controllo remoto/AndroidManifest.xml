@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Permessi di rete per la connessione al gateway via Tailscale -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- Permesso fotocamera per lo scanner QR di pairing -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+
+    <!-- Permesso notifiche push per Android 13+ (API 33+) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@android:drawable/ic_dialog_info"
+        android:label="Little Coder Remote"
+        android:roundIcon="@android:drawable/ic_dialog_info"
+        android:supportsRtl="true"
+        android:theme="@android:style/Theme.Material.NoTitleBar"
+        android:usesCleartextTraffic="true">
+
+        <!-- Activity di Chat Principale (Entry Point se accoppiato) -->
+        <activity
+            android:name="com.viktor.littlecoder.ui.ChatActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Activity di Pairing QR Code -->
+        <activity
+            android:name="com.viktor.littlecoder.ui.PairingActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <!-- Servizio Notifiche Push Firebase Cloud Messaging (FCM) -->
+        <service
+            android:name="com.viktor.littlecoder.push.FcmMessagingService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+
+        <!-- Broadcast Receiver per gestire i tap Approva/Nega dalle notifiche push -->
+        <receiver
+            android:name="com.viktor.littlecoder.push.PermissionActionReceiver"
+            android:exported="false" />
+
+    </application>
+
+</manifest>

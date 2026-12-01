@@ -1,0 +1,639 @@
+{
+  "default": "llamacpp/ornith-1-5-35b-a3b-bigbang-mtp-q5-k-m",
+  "planModel": "llamacpp/ornith-1-5-35b-a3b-bigbang-mtp-q5-k-m",
+  "actionModel": "llamacpp/ornith-1-5-35b-a3b-bigbang-mtp-q5-k-m",
+  "handover": "manual",
+  "providers": {
+    "llamacpp": {
+      "api": "openai-completions",
+      "baseUrl": "http://127.0.0.1:8085/v1",
+      "apiKey": "local",
+      "models": [
+        {
+          "id": "Qwen3.8-27B-Q4_0",
+          "name": "Qwen 3.8 27B Q4_0 (256k MTP - AMD MI50)",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 262144,
+          "maxTokens": 32768,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "qwen3-8-27b-q4-0",
+          "name": "Qwen3.8-27B-Q4_0.gguf",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 200000,
+          "maxTokens": 32768,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "lfm2-5-24b-a2b-tbrill-max-neo-q8-0",
+          "name": "LFM2.5-24B-A2B-TBrill-MAX-NEO-Q8_0.gguf",
+          "reasoning": true,
+          "input": [
+            "text"
+          ],
+          "contextWindow": 131072,
+          "maxTokens": 32768,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "liquid-lfm2.5-24b",
+          "name": "Liquid AI LFM 2.5 24B (Resident Developer MI50)",
+          "reasoning": true,
+          "input": [
+            "text"
+          ],
+          "contextWindow": 131072,
+          "maxTokens": 32768,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "LFM2.5-24B-A2B-Q6_K",
+          "name": "LiquidAI/LFM2.5-24B-A2B-GGUF:Q6_K",
+          "reasoning": true,
+          "input": [
+            "text"
+          ],
+          "contextWindow": 131072,
+          "maxTokens": 32768,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "default-local-model",
+          "name": "Modello Locale Attivo (llama-server / OpenAI endpoint)",
+          "reasoning": true,
+          "input": [
+            "text"
+          ],
+          "contextWindow": 262144,
+          "maxTokens": 32768,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "qwen3-8-flash-next-gsq-rco-iq1-m-00001-of-00002",
+          "name": "Qwen3.8-Flash-Next-GSQ-RCO-IQ1_M-00001-of-00002.gguf",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 131072,
+          "maxTokens": 32768,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "Spark-X2.5-4B",
+          "name": "Spark-X2.5-4B-Q8 (1M Context, MI50 32GB)",
+          "reasoning": true,
+          "input": [
+            "text"
+          ],
+          "contextWindow": 1048576,
+          "maxTokens": 8192,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "Spark-X2.5-4B-bf16",
+          "name": "Spark-X2.5-4B-BF16 (1M Context, MI50 32GB)",
+          "reasoning": true,
+          "input": [
+            "text"
+          ],
+          "contextWindow": 1048576,
+          "maxTokens": 8192,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "qwen3-8-27b-ud-iq2-xxs-gguf",
+          "name": "Qwen3.8-27B-UD-IQ2_XXS.gguf (Vulkan DFlash2 Tailscale)",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 64000,
+          "maxTokens": 8192,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "qwen3.8-27b",
+          "name": "Qwen3.8-27B (dense + MTP, local llama.cpp)",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 32768,
+          "maxTokens": 4096,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "qwen3.6-27b",
+          "name": "Qwen3.6-27B (dense, local llama.cpp)",
+          "reasoning": true,
+          "input": [
+            "text"
+          ],
+          "contextWindow": 32768,
+          "maxTokens": 4096,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "qwen3.6-35b-a3b",
+          "name": "Qwen3.6-35B-A3B (MoE, local llama.cpp)",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 32768,
+          "maxTokens": 4096,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "qwen3.5-9b",
+          "name": "Qwen3.5-9B (local llama.cpp)",
+          "reasoning": true,
+          "input": [
+            "text"
+          ],
+          "contextWindow": 32768,
+          "maxTokens": 4096,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "qwen3-8-27b-gsq-rco-iq3-s-mtp",
+          "name": "Qwen3.8-27B-GSQ-RCO-IQ3_S-mtp.gguf",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 262144,
+          "maxTokens": 32768,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "Qwen3.8-27B-GSQ-RCO-IQ3_S-mtp.gguf",
+          "name": "Qwen3.8-27B-GSQ-RCO-IQ3_S-mtp.gguf",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 262144,
+          "maxTokens": 32768,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "qwen3-8-27b-ud-q3-k-xl",
+          "name": "Qwen3.8-27B-UD-Q3_K_XL.gguf",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 256000,
+          "maxTokens": 32768,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "Qwen3.8-27B-UD-Q3_K_XL",
+          "name": "Qwen3.8-27B-UD-Q3_K_XL.gguf",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 256000,
+          "maxTokens": 32768,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "ornith-1-5-35b-a3b-mxfp4-moe-q8-0-f16-imatrix",
+          "name": "Ornith-1.5-35B-A3B-MXFP4_MOE_Q8_0_F16-Imatrix.gguf",
+          "reasoning": true,
+          "input": [
+            "text"
+          ],
+          "contextWindow": 131000,
+          "maxTokens": 32768,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "ornith-1.5-9b-q6-k",
+          "name": "Ornith-1.5-9B-Q6_K (131k Context, MI50 32GB)",
+          "reasoning": true,
+          "input": [
+            "text"
+          ],
+          "contextWindow": 131072,
+          "maxTokens": 32768,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "lfm2-5-24b-a2b-q6-k",
+          "name": "LiquidAI/LFM2.5-24B-A2B-GGUF:Q6_K (131k Context, MI50 32GB)",
+          "reasoning": true,
+          "input": [
+            "text"
+          ],
+          "contextWindow": 131072,
+          "maxTokens": 32768,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "qwen3-8-kat-agentworld-35b-a3b-coder-q5-k-m",
+          "name": "Qwen3.8-KAT-AgentWorld-35B-A3B-Coder-Q5_K_M.gguf",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 150000,
+          "maxTokens": 32768,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "qwen3-8-kat-agentworld-35b-a3b-coder-q6-k",
+          "name": "Qwen3.8-KAT-AgentWorld-35B-A3B-Coder-Q6_K.gguf",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 110000,
+          "maxTokens": 32768,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "Qwen 3.8 KAT 35B Coder Q6_K (110k Ctx - MI50)",
+          "name": "Qwen 3.8 KAT 35B Coder Q6_K (110k Ctx - MI50)",
+          "reasoning": true,
+          "input": [
+            "text"
+          ],
+          "contextWindow": 110080,
+          "maxTokens": 32768,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "Avvia Qwen 3.8 KAT 35B Coder Q6_K (110k Dual + Memoria :8090)",
+          "name": "Qwen 3.8 KAT 35B Coder Q6_K (110k Ctx - MI50)",
+          "reasoning": true,
+          "input": [
+            "text"
+          ],
+          "contextWindow": 110080,
+          "maxTokens": 32768,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "avvia-qwen-3",
+          "name": "Qwen 3.8 KAT 35B Coder Q6_K (110k Ctx - MI50)",
+          "reasoning": true,
+          "input": [
+            "text"
+          ],
+          "contextWindow": 110080,
+          "maxTokens": 32768,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "Avvia Qwen 3.8 27B Q4_0 (256k Ctx + MTP - Campione)",
+          "name": "Avvia Qwen 3.8 27B Q4_0 (256k Ctx + MTP - Campione)",
+          "reasoning": true,
+          "input": [
+            "text"
+          ],
+          "contextWindow": 110000,
+          "maxTokens": 32768,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "qwen3-8-27b-turbofcfusion-735-882-here-uncen-neo-coder-max-mtp-q4-k-m",
+          "name": "Qwen3.8-27B-TurboFCFusion-735-882-Here-Uncen-NEO-CODER-MAX-MTP-Q4_K_M.gguf",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 132000,
+          "maxTokens": 32768,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "inkling-2-mini-ud-q8-k-xl",
+          "name": "Inkling-2-Mini-UD-Q8_K_XL.gguf",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 32000,
+          "maxTokens": 32768,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "twil-8b-i1-q6-k",
+          "name": "TwIL-8B.i1-Q6_K.gguf",
+          "reasoning": true,
+          "input": [
+            "text"
+          ],
+          "contextWindow": 132000,
+          "maxTokens": 8192,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "ornith-1-5-35b-a3b-bigbang-mtp-q5-k-m",
+          "name": "Ornith-1.5-35B-A3B-BigBang-MTP-Q5_K_M.gguf",
+          "reasoning": true,
+          "input": [
+            "text"
+          ],
+          "contextWindow": 150000,
+          "maxTokens": 32768,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "qwen3-8-kat-agentworld-35b-a3b-coder-q4-k-m",
+          "name": "Qwen3.8-KAT-AgentWorld-35B-A3B-Coder-Q4_K_M.gguf",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 150000,
+          "maxTokens": 32768,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "qwen3-8-27b-nariq-3-0bpw",
+          "name": "Qwen3.8-27B-NariQ-3.0bpw.gguf",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 200000,
+          "maxTokens": 32768,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "inkling-2-mini-26b-heretic-uncensored-turbo-brilliance-50x-v2-agi-neo-q5-k-m",
+          "name": "Inkling-2-Mini-26B-Heretic-Uncensored-Turbo-Brilliance-50X-V2-AGI-NEO-Q5_K_M.gguf",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 130000,
+          "maxTokens": 32768,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "qwen3-8-27b-ud-q6-k",
+          "name": "Qwen3.8-27B-UD-Q6_K.gguf",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 150000,
+          "maxTokens": 32768,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        }
+      ]
+    },
+    "ollama": {
+      "api": "openai-completions",
+      "baseUrl": "http://127.0.0.1:11434/v1",
+      "apiKey": "OLLAMA_API_KEY",
+      "models": [
+        {
+          "id": "qwen3.5",
+          "name": "Qwen3.5 (ollama)",
+          "reasoning": true,
+          "input": [
+            "text"
+          ],
+          "contextWindow": 32768,
+          "maxTokens": 4096,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        }
+      ]
+    },
+    "lmstudio": {
+      "api": "openai-completions",
+      "baseUrl": "http://127.0.0.1:1234/v1",
+      "apiKey": "LMSTUDIO_API_KEY",
+      "models": [
+        {
+          "id": "local-model",
+          "name": "LM Studio (currently-loaded local model)",
+          "reasoning": true,
+          "input": [
+            "text"
+          ],
+          "contextWindow": 32768,
+          "maxTokens": 4096,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        }
+      ]
+    }
+  }
+}

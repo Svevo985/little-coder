@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Little-Coder Control Center
+Comment=Centro di Controllo Little-Coder & LLM Server (ROCm HIP)
+Exec=/usr/bin/python3 /home/user/local-ai/src/little-coder-ottimizzazioni/little_coder_gui.py
+Path=/home/user/local-ai/src/little-coder-ottimizzazioni
+Icon=utilities-terminal
+Terminal=false
+Categories=Development;Utility;
+StartupNotify=true
